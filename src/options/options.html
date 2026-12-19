@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="optionsTitle">Proxy Switch — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>Proxy Switch</h1>
+        <p class="subtitle" data-i18n="optionsSubtitle">Proxy profiles and routing rules</p>
+      </div>
+      <div id="envBadge" class="env-badge"></div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 data-i18n="sectionProfiles">Proxy profiles</h2>
+        <button id="newProfileBtn" class="btn btn-secondary" type="button" data-i18n="btnNewProfile">New profile</button>
+      </div>
+
+      <div id="profileList" class="profile-list"></div>
+
+      <form id="profileForm" class="form">
+        <div class="quick-parse">
+          <input
+            id="quickInput"
+            class="input"
+            type="text"
+            data-i18n-placeholder="quickParsePlaceholder"
+            placeholder="Quick paste: socks5://user:pass@host:1080 or host:port:user:pass"
+            autocomplete="off"
+          >
+          <button id="parseBtn" class="btn btn-secondary" type="button" data-i18n="btnParse">Parse</button>
+        </div>
+
+        <div class="grid-3">
+          <label class="field">
+            <span data-i18n="fieldName">Name</span>
+            <input id="pName" class="input" type="text" data-i18n-placeholder="fieldNamePlaceholder" placeholder="My proxy" maxlength="60">
+          </label>
+          <label class="field">
+            <span data-i18n="fieldProtocol">Protocol</span>
+            <select id="pProtocol" class="input">
+              <option value="http">HTTP</option>
+              <option value="https">HTTPS</option>
+              <option value="socks5">SOCKS5</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="fieldPort">Port</span>
+            <input id="pPort" class="input" type="number" min="1" max="65535" placeholder="1080" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span data-i18n="fieldHost">Host or IP</span>
+          <input id="pHost" class="input" type="text" placeholder="proxy.example.com" required autocomplete="off">
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span data-i18n="fieldUsername">Username (optional)</span>
+            <input id="pUser" class="input" type="text" autocomplete="off">
+          </label>
+          <label class="field">
+            <span data-i18n="fieldPassword">Password (optional)</span>
+            <div class="password-row">
+              <input id="pPass" class="input" type="password" autocomplete="off">
+              <button id="togglePassBtn" class="btn btn-secondary" type="button" data-i18n="btnShow">Show</button>
+            </div>
+          </label>
+        </div>
+
+        <p id="socksNote" class="note hidden" data-i18n="socksAuthNote">
+          Note: Chrome and other Chromium browsers do not support username/password authentication for SOCKS5 in the standard proxy API. Use HTTP/HTTPS in Chrome, or run this profile in Firefox.
+        </p>
+
+        <div class="form-actions">
+          <button id="saveProfileBtn" class="btn btn-primary" type="submit" data-i18n="btnSaveProfile">Save profile</button>
+          <button id="cancelEditBtn" class="btn btn-secondary hidden" type="button" data-i18n="btnCancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 data-i18n="labelRouting">Routing</h2>
+      </div>
+
+      <div class="mode-row">
+        <label class="radio">
+          <input type="radio" name="mode" value="all">
+          <span data-i18n="modeAllFull">All traffic (except bypass list)</span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="mode" value="whitelist">
+          <span data-i18n="modeWhitelistFull">Selected domains only</span>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span data-i18n="fieldBypass">Bypass list (for "All traffic" mode)</span>
+          <textarea id="bypassList" class="textarea" rows="8" placeholder="example.org&#10;bank.com&#10;*.corp.net"></textarea>
+          <span class="hint" data-i18n="bypassHint">One domain per line. Subdomains are included automatically. Local addresses (localhost, 127.0.0.1, 10.*, 192.168.*, 172.16–31.*, *.local) are always bypassed.</span>
+        </label>
+
+        <label class="field">
+          <span data-i18n="fieldWhitelist">Selected domains (for "Selected domains only" mode)</span>
+          <textarea id="whitelistList" class="textarea" rows="8" placeholder="example.com&#10;api.service.org"></textarea>
+          <span class="hint" data-i18n="whitelistHint">One domain per line. All other sites connect directly without a proxy.</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button id="saveRulesBtn" class="btn btn-primary" type="button" data-i18n="btnSaveRules">Save rules</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../i18n.js"></script>
+  <script src="../rules.js"></script>
+  <script src="../storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

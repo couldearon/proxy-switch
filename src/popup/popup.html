@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Proxy Switch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">Proxy Switch</div>
+      <div id="statusBadge" class="status">
+        <span class="dot"></span>
+        <span id="statusText" data-i18n="statusOff">Off</span>
+      </div>
+    </header>
+
+    <button id="toggleBtn" class="toggle-btn" type="button" data-i18n="btnConnect">Connect</button>
+
+    <div id="warningBox" class="warning hidden"></div>
+
+    <div class="section">
+      <label class="label" for="profileSelect" data-i18n="labelProfile">Profile</label>
+      <select id="profileSelect" class="control"></select>
+    </div>
+
+    <div class="section">
+      <div class="label" data-i18n="labelRouting">Routing</div>
+      <div class="segmented" role="group" data-i18n-aria-label="labelRouting" aria-label="Routing">
+        <button id="modeAll" class="seg-btn" type="button" data-mode="all" data-i18n="modeAllShort">All traffic</button>
+        <button id="modeWhitelist" class="seg-btn" type="button" data-mode="whitelist" data-i18n="modeWhitelistShort">List only</button>
+      </div>
+    </div>
+
+    <button id="siteRuleBtn" class="site-btn hidden" type="button"></button>
+
+    <footer class="footer">
+      <span id="ruleSummary" class="muted"></span>
+      <button id="optionsBtn" class="link-btn" type="button" data-i18n="btnSettings">Settings</button>
+    </footer>
+  </div>
+
+  <script src="../i18n.js"></script>
+  <script src="../rules.js"></script>
+  <script src="../storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

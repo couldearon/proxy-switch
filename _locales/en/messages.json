@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Proxy Switch"
+  },
+  "extDescription": {
+    "message": "Lightweight extension to connect to your HTTP/HTTPS/SOCKS5 proxy in one click."
+  },
+  "statusOff": {
+    "message": "Off"
+  },
+  "statusOn": {
+    "message": "Connected"
+  },
+  "statusError": {
+    "message": "Error"
+  },
+  "btnConnect": {
+    "message": "Connect"
+  },
+  "btnDisconnect": {
+    "message": "Disconnect"
+  },
+  "btnAddProxy": {
+    "message": "Add proxy"
+  },
+  "labelProfile": {
+    "message": "Profile"
+  },
+  "noProfiles": {
+    "message": "No profiles"
+  },
+  "labelRouting": {
+    "message": "Routing"
+  },
+  "modeAllShort": {
+    "message": "All traffic"
+  },
+  "modeWhitelistShort": {
+    "message": "List only"
+  },
+  "modeAllFull": {
+    "message": "All traffic (except bypass list)"
+  },
+  "modeWhitelistFull": {
+    "message": "Selected domains only"
+  },
+  "btnSettings": {
+    "message": "Settings"
+  },
+  "siteProxy": {
+    "message": "Proxy $HOST$",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteRemoveFromList": {
+    "message": "Remove $HOST$ from list",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteBypass": {
+    "message": "Bypass $HOST$",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteRemoveFromBypass": {
+    "message": "Remove $HOST$ from bypass",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "summaryDomains": {
+    "message": "$COUNT$ domain(s)",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "summaryBypass": {
+    "message": "$COUNT$ bypassed",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "summaryNoBypass": {
+    "message": "No bypass rules"
+  },
+  "warnChromeSocksAuth": {
+    "message": "Chrome does not support SOCKS5 username/password in the proxy API. Use HTTP/HTTPS or Firefox."
+  },
+  "warnEmptyWhitelist": {
+    "message": "Domain list is empty — traffic goes directly."
+  },
+  "warnFirefoxHostPermOn": {
+    "message": "No site access permission — Firefox may bypass the proxy. Disconnect, click Connect again, and allow access."
+  },
+  "warnFirefoxHostPermOff": {
+    "message": "Click Connect and allow site access so Firefox routes traffic through your proxy."
+  },
+  "errHostPermDenied": {
+    "message": "Site access is required to route traffic through the proxy."
+  },
+  "errProxyGeneric": {
+    "message": "Proxy error"
+  },
+  "badgeTitleError": {
+    "message": "Proxy Switch — error: $ERR$",
+    "placeholders": {
+      "err": { "content": "$1" }
+    }
+  },
+  "badgeTitleOn": {
+    "message": "Proxy Switch — $NAME$ ($PROTO$, $MODE$)",
+    "placeholders": {
+      "name": { "content": "$1" },
+      "proto": { "content": "$2" },
+      "mode": { "content": "$3" }
+    }
+  },
+  "badgeTitleOff": {
+    "message": "Proxy Switch — off"
+  },
+  "modeLabelList": {
+    "message": "list"
+  },
+  "modeLabelAll": {
+    "message": "all traffic"
+  },
+  "optionsTitle": {
+    "message": "Proxy Switch — Settings"
+  },
+  "optionsSubtitle": {
+    "message": "Proxy profiles and routing rules"
+  },
+  "sectionProfiles": {
+    "message": "Proxy profiles"
+  },
+  "btnNewProfile": {
+    "message": "New profile"
+  },
+  "profilesEmpty": {
+    "message": "No proxy profiles yet. Add your first one below."
+  },
+  "quickParsePlaceholder": {
+    "message": "Quick paste: socks5://user:pass@host:1080 or host:port:user:pass"
+  },
+  "btnParse": {
+    "message": "Parse"
+  },
+  "fieldName": {
+    "message": "Name"
+  },
+  "fieldNamePlaceholder": {
+    "message": "My proxy"
+  },
+  "fieldProtocol": {
+    "message": "Protocol"
+  },
+  "fieldPort": {
+    "message": "Port"
+  },
+  "fieldHost": {
+    "message": "Host or IP"
+  },
+  "fieldUsername": {
+    "message": "Username (optional)"
+  },
+  "fieldPassword": {
+    "message": "Password (optional)"
+  },
+  "btnShow": {
+    "message": "Show"
+  },
+  "btnHide": {
+    "message": "Hide"
+  },
+  "socksAuthNote": {
+    "message": "Note: Chrome and other Chromium browsers do not support username/password authentication for SOCKS5 in the standard proxy API. Use HTTP/HTTPS in Chrome, or run this profile in Firefox."
+  },
+  "btnSaveProfile": {
+    "message": "Save profile"
+  },
+  "btnUpdateProfile": {
+    "message": "Update profile"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "btnUse": {
+    "message": "Select"
+  },
+  "btnEdit": {
+    "message": "Edit"
+  },
+  "btnDelete": {
+    "message": "Delete"
+  },
+  "tagActive": {
+    "message": "Active"
+  },
+  "fieldBypass": {
+    "message": "Bypass list (for \"All traffic\" mode)"
+  },
+  "bypassHint": {
+    "message": "One domain per line. Subdomains are included automatically. Local addresses (localhost, 127.0.0.1, 10.*, 192.168.*, 172.16–31.*, *.local) are always bypassed."
+  },
+  "fieldWhitelist": {
+    "message": "Selected domains (for \"Selected domains only\" mode)"
+  },
+  "whitelistHint": {
+    "message": "One domain per line. All other sites connect directly without a proxy."
+  },
+  "btnSaveRules": {
+    "message": "Save rules"
+  },
+  "toastActiveProfile": {
+    "message": "Active profile: $NAME$",
+    "placeholders": {
+      "name": { "content": "$1" }
+    }
+  },
+  "toastDeleted": {
+    "message": "Deleted: $NAME$",
+    "placeholders": {
+      "name": { "content": "$1" }
+    }
+  },
+  "toastParsed": {
+    "message": "Proxy string parsed"
+  },
+  "toastInvalidHostPort": {
+    "message": "Check host and port (1–65535)"
+  },
+  "toastProfileAdded": {
+    "message": "Profile added"
+  },
+  "toastProfileUpdated": {
+    "message": "Profile updated"
+  },
+  "toastRulesSaved": {
+    "message": "Routing rules saved"
+  },
+  "errParseEmpty": {
+    "message": "Enter a proxy address"
+  },
+  "errParseHostPort": {
+    "message": "Invalid host or port"
+  },
+  "errParseGeneric": {
+    "message": "Could not parse proxy string"
+  },
+  "errParseUserPassFormat": {
+    "message": "Expected format: user:pass@host:port"
+  },
+  "errParseSupported": {
+    "message": "Supported: host:port, user:pass@host:port, host:port:user:pass, scheme://..."
+  }
+}

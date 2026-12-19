@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Proxy Switch"
+  },
+  "extDescription": {
+    "message": "Лёгкое расширение для подключения к своему HTTP/HTTPS/SOCKS5 прокси в один клик."
+  },
+  "statusOff": {
+    "message": "Выключен"
+  },
+  "statusOn": {
+    "message": "Подключён"
+  },
+  "statusError": {
+    "message": "Ошибка"
+  },
+  "btnConnect": {
+    "message": "Подключить"
+  },
+  "btnDisconnect": {
+    "message": "Отключить"
+  },
+  "btnAddProxy": {
+    "message": "Добавить прокси"
+  },
+  "labelProfile": {
+    "message": "Профиль"
+  },
+  "noProfiles": {
+    "message": "Нет профилей"
+  },
+  "labelRouting": {
+    "message": "Маршрутизация"
+  },
+  "modeAllShort": {
+    "message": "Весь трафик"
+  },
+  "modeWhitelistShort": {
+    "message": "Только список"
+  },
+  "modeAllFull": {
+    "message": "Весь трафик (кроме исключений)"
+  },
+  "modeWhitelistFull": {
+    "message": "Только выбранные домены"
+  },
+  "btnSettings": {
+    "message": "Настройки"
+  },
+  "siteProxy": {
+    "message": "Проксировать $HOST$",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteRemoveFromList": {
+    "message": "Убрать $HOST$ из списка",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteBypass": {
+    "message": "Исключить $HOST$",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "siteRemoveFromBypass": {
+    "message": "Убрать $HOST$ из исключений",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "summaryDomains": {
+    "message": "Доменов: $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "summaryBypass": {
+    "message": "Исключений: $COUNT$",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "summaryNoBypass": {
+    "message": "Без исключений"
+  },
+  "warnChromeSocksAuth": {
+    "message": "Chrome не поддерживает логин/пароль для SOCKS5 в proxy API. Используйте HTTP/HTTPS или Firefox."
+  },
+  "warnEmptyWhitelist": {
+    "message": "Список доменов пуст — трафик идёт напрямую."
+  },
+  "warnFirefoxHostPermOn": {
+    "message": "Нет доступа к сайтам — Firefox пустит трафик напрямую. Отключите, снова нажмите «Подключить» и разрешите доступ."
+  },
+  "warnFirefoxHostPermOff": {
+    "message": "Нажмите «Подключить» и разрешите доступ к сайтам, иначе Firefox пустит трафик напрямую."
+  },
+  "errHostPermDenied": {
+    "message": "Нужен доступ к сайтам, чтобы перенаправлять трафик через прокси."
+  },
+  "errProxyGeneric": {
+    "message": "Ошибка прокси"
+  },
+  "badgeTitleError": {
+    "message": "Proxy Switch — ошибка: $ERR$",
+    "placeholders": {
+      "err": { "content": "$1" }
+    }
+  },
+  "badgeTitleOn": {
+    "message": "Proxy Switch — $NAME$ ($PROTO$, $MODE$)",
+    "placeholders": {
+      "name": { "content": "$1" },
+      "proto": { "content": "$2" },
+      "mode": { "content": "$3" }
+    }
+  },
+  "badgeTitleOff": {
+    "message": "Proxy Switch — выключен"
+  },
+  "modeLabelList": {
+    "message": "список"
+  },
+  "modeLabelAll": {
+    "message": "весь трафик"
+  },
+  "optionsTitle": {
+    "message": "Proxy Switch — Настройки"
+  },
+  "optionsSubtitle": {
+    "message": "Профили прокси и правила маршрутизации"
+  },
+  "sectionProfiles": {
+    "message": "Профили прокси"
+  },
+  "btnNewProfile": {
+    "message": "Новый профиль"
+  },
+  "profilesEmpty": {
+    "message": "Пока нет ни одного прокси. Добавьте первый ниже."
+  },
+  "quickParsePlaceholder": {
+    "message": "Быстрая вставка: socks5://user:pass@host:1080 или host:port:user:pass"
+  },
+  "btnParse": {
+    "message": "Разобрать"
+  },
+  "fieldName": {
+    "message": "Название"
+  },
+  "fieldNamePlaceholder": {
+    "message": "Мой прокси"
+  },
+  "fieldProtocol": {
+    "message": "Протокол"
+  },
+  "fieldPort": {
+    "message": "Порт"
+  },
+  "fieldHost": {
+    "message": "Хост или IP"
+  },
+  "fieldUsername": {
+    "message": "Логин (необязательно)"
+  },
+  "fieldPassword": {
+    "message": "Пароль (необязательно)"
+  },
+  "btnShow": {
+    "message": "Показать"
+  },
+  "btnHide": {
+    "message": "Скрыть"
+  },
+  "socksAuthNote": {
+    "message": "Примечание: в Chrome и других Chromium-браузерах стандартный proxy API не поддерживает логин/пароль для SOCKS5. Для авторизации в Chrome используйте HTTP/HTTPS-прокси, либо запускайте этот профиль в Firefox."
+  },
+  "btnSaveProfile": {
+    "message": "Сохранить профиль"
+  },
+  "btnUpdateProfile": {
+    "message": "Обновить профиль"
+  },
+  "btnCancel": {
+    "message": "Отмена"
+  },
+  "btnUse": {
+    "message": "Выбрать"
+  },
+  "btnEdit": {
+    "message": "Изменить"
+  },
+  "btnDelete": {
+    "message": "Удалить"
+  },
+  "tagActive": {
+    "message": "Активный"
+  },
+  "fieldBypass": {
+    "message": "Исключения (для режима «Весь трафик»)"
+  },
+  "bypassHint": {
+    "message": "Один домен на строку. Поддомены включаются автоматически. Локальные адреса (localhost, 127.0.0.1, 10.*, 192.168.*, 172.16–31.*, *.local) обходятся всегда."
+  },
+  "fieldWhitelist": {
+    "message": "Выбранные домены (для режима «Только список»)"
+  },
+  "whitelistHint": {
+    "message": "Один домен на строку. Остальные сайты пойдут напрямую без прокси."
+  },
+  "btnSaveRules": {
+    "message": "Сохранить правила"
+  },
+  "toastActiveProfile": {
+    "message": "Активный профиль: $NAME$",
+    "placeholders": {
+      "name": { "content": "$1" }
+    }
+  },
+  "toastDeleted": {
+    "message": "Удалён: $NAME$",
+    "placeholders": {
+      "name": { "content": "$1" }
+    }
+  },
+  "toastParsed": {
+    "message": "Строка прокси разобрана"
+  },
+  "toastInvalidHostPort": {
+    "message": "Проверьте хост и порт (1–65535)"
+  },
+  "toastProfileAdded": {
+    "message": "Профиль добавлен"
+  },
+  "toastProfileUpdated": {
+    "message": "Профиль обновлён"
+  },
+  "toastRulesSaved": {
+    "message": "Правила маршрутизации сохранены"
+  },
+  "errParseEmpty": {
+    "message": "Введите адрес прокси"
+  },
+  "errParseHostPort": {
+    "message": "Неверный хост или порт"
+  },
+  "errParseGeneric": {
+    "message": "Не удалось разобрать строку прокси"
+  },
+  "errParseUserPassFormat": {
+    "message": "Ожидается формат логин:пароль@хост:порт"
+  },
+  "errParseSupported": {
+    "message": "Поддерживаются: host:port, user:pass@host:port, host:port:user:pass, scheme://..."
+  }
+}
