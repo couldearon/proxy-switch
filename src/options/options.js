@@ -11,6 +11,7 @@
   i18n.applyI18n(document);
 
   const els = {
+    langBtn: document.getElementById('langBtn'),
     envBadge: document.getElementById('envBadge'),
     toast: document.getElementById('toast'),
     newProfileBtn: document.getElementById('newProfileBtn'),
@@ -287,8 +288,41 @@
     showToast(t('toastRulesSaved'));
   });
 
+  function updateLangButton() {
+    if (!els.langBtn) return;
+    const lang = i18n.getLang();
+    els.langBtn.textContent = lang.toUpperCase();
+    els.langBtn.title = lang === 'ru' ? 'Переключить на English' : 'Switch to Русский';
+  }
+
+  function updateFormLabels() {
+    els.togglePassBtn.textContent = els.pPass.type === 'password'
+      ? t('btnShow', undefined, 'Show')
+      : t('btnHide', undefined, 'Hide');
+    els.saveProfileBtn.textContent = editingId
+      ? t('btnUpdateProfile', undefined, 'Update profile')
+      : t('btnSaveProfile', undefined, 'Save profile');
+  }
+
+  if (els.langBtn) {
+    els.langBtn.addEventListener('click', async () => {
+      const nextLang = i18n.getNextLang();
+      await i18n.init(nextLang);
+      i18n.applyI18n(document);
+      updateLangButton();
+      updateFormLabels();
+      state = await storage.saveState({ ...state, language: nextLang });
+      await syncBackground();
+      renderProfiles();
+    });
+  }
+
   async function init() {
     state = await storage.loadState();
+    await i18n.init(state.language);
+    i18n.applyI18n(document);
+    updateLangButton();
+    updateFormLabels();
     renderProfiles();
     renderRules();
     updateSocksNote();

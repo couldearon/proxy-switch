@@ -11,6 +11,7 @@
   i18n.applyI18n(document);
 
   const els = {
+    langBtn: document.getElementById('langBtn'),
     statusBadge: document.getElementById('statusBadge'),
     statusText: document.getElementById('statusText'),
     toggleBtn: document.getElementById('toggleBtn'),
@@ -120,6 +121,12 @@
   function render() {
     const hasProfiles = state.profiles.length > 0;
     const activeProfile = storage.getActiveProfile(state);
+
+    if (els.langBtn) {
+      const lang = i18n.getLang();
+      els.langBtn.textContent = lang.toUpperCase();
+      els.langBtn.title = lang === 'ru' ? 'Переключить на English' : 'Switch to Русский';
+    }
 
     // Status
     els.statusBadge.classList.remove('on', 'error');
@@ -281,6 +288,15 @@
 
   els.optionsBtn.addEventListener('click', openOptions);
 
+  if (els.langBtn) {
+    els.langBtn.addEventListener('click', async () => {
+      const nextLang = i18n.getNextLang();
+      await i18n.init(nextLang);
+      i18n.applyI18n(document);
+      await commitState({ language: nextLang });
+    });
+  }
+
   async function init() {
     const [loadedState, status, permGranted, tab] = await Promise.all([
       storage.loadState(),
@@ -290,6 +306,8 @@
     ]);
 
     state = loadedState;
+    await i18n.init(state.language);
+    i18n.applyI18n(document);
     hostPermissionGranted = permGranted;
     if (status && status.error) lastError = status.error;
 

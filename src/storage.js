@@ -6,6 +6,7 @@
   const DEFAULT_STATE = {
     enabled: false,
     mode: 'all', // 'all' | 'whitelist'
+    language: 'auto', // 'auto' | 'en' | 'ru'
     activeProfileId: null,
     profiles: [],
     bypass: [],
@@ -48,11 +49,13 @@
     }
 
     const mode = src.mode === 'whitelist' ? 'whitelist' : 'all';
+    const language = (src.language === 'en' || src.language === 'ru') ? src.language : 'auto';
     const enabled = Boolean(src.enabled && activeProfileId);
 
     return {
       enabled,
       mode,
+      language,
       activeProfileId,
       profiles,
       bypass: rules.parseDomainList(src.bypass),

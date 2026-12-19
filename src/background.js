@@ -140,6 +140,9 @@
 
   async function applyState(nextState) {
     currentState = storage.normalizeState(nextState);
+    if (globalThis.ProxyI18n && typeof globalThis.ProxyI18n.init === 'function') {
+      await globalThis.ProxyI18n.init(currentState.language);
+    }
     lastError = '';
     if (isChromeProxyApi) {
       await applyChromeProxy();
